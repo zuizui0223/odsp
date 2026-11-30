@@ -105,3 +105,45 @@ def test_aggregate_incomplete_roster_and_no_identifiers():
 def test_replay_mismatch_refuses_output():
     with pytest.raises(ValueError,match="historical data-flow"):
         verify_flow({"eligible_individual_count":29},{"eligible_individual_count":30})
+
+
+def test_first_archive_aggregate_receipt_replay_without_download():
+    from pathlib import Path
+    from scripts.audit_bop_hourly_thinning_composition_v1 import ROOT
+    receipt=json.loads((ROOT/"research/BOP_HOURLY_THINNING_COMPOSITION_V1_FIRST_RECEIPT.json").read_text())
+    historical=json.loads((ROOT/"BOP_RODENT_STATE_PREDICTION_TERMINAL_RECEIPT.json").read_text())
+    assert receipt["workflow_run_id"]==46390266904
+    assert receipt["source_job_id"]==141750856200
+    assert receipt["artifact_id"]==15363965112
+    assert receipt["artifact_zip_digest_reported_by_github"]=="sha256:fc6ca05c68e3b52493bc851536fe60eb21e5a2e38335174a1954f2cf525cad6a"
+    assert receipt["independent_zip_byte_verification_performed"] is False
+    r=receipt["result"]
+    assert r["historical_data_flow_reproduced"]==historical["data_flow"]
+    a=r["all_admitted"]
+    assert a["historical_admitted_individuals"]==a["both_contexts_supported_individuals"]==30
+    assert a["incomplete_individuals"]==0
+    assert a["archived_admissible_counts"]["total"]==1972311
+    assert a["hourly_retained_counts"]["total"]==154655
+    caps=a["individuals_with_worst_context_minimum_added_mass_within_caps"]
+    assert [caps[str(i)]["at_most_0p05"] for i in (1,2,3)]==[1,10,16]
+    assert [caps[str(i)]["at_most_0p10"] for i in (1,2,3)]==[2,11,16]
+    summary=a["equal_animal_worst_context_summaries"]
+    assert [summary[f"minimum_added_mass_R{i}"]["median"] for i in (1,2,3)]==pytest.approx(
+        [.4571465432720361,.29547367924112555,.021117533872848565])
+    species=r["by_species"]
+    assert sorted(x["historical_admitted_individuals"] for x in species.values())==[5,8,8,9]
+    for arm in ("archived_admissible_counts","hourly_retained_counts"):
+        assert sum(x[arm]["total"] for x in species.values())==a[arm]["total"]
+        for ctx,n in a[arm]["by_context"].items():
+            assert sum(x[arm]["by_context"][ctx] for x in species.values())==n
+    for i in (1,2,3):
+        for cap in ("at_most_0p05","at_most_0p10"):
+            assert sum(x["individuals_with_worst_context_minimum_added_mass_within_caps"][str(i)][cap]
+                       for x in species.values())==caps[str(i)][cap]
+    assert [species[s]["individuals_with_worst_context_minimum_added_mass_within_caps"]["2"]["at_most_0p10"]
+            for s in ("Buteo buteo","Circus aeruginosus","Circus cyaneus","Circus pygargus")]==[0,3,8,0]
+    assert r["individual_data_exported"] is False
+    assert r["actual_missing_fix_probability_estimated"] is False
+    assert r["new_model_or_gain_test_performed"] is False
+    assert r["external_dryad_status"]=="NOT_ADMITTED"
+    assert r["historical_bop_terminal"]=="empirical_state_prediction_mixed"
