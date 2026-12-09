@@ -1,0 +1,45 @@
+name: bop-fixed-score-thinning-v1
+on:
+  pull_request:
+    paths:
+      - 'scripts/audit_bop_fixed_score_thinning_v1.py'
+      - 'tests/test_bop_fixed_score_thinning_v1.py'
+      - '.github/workflows/bop-fixed-score-thinning-v1.yml'
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10','3.12','3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e . 'pytest>=8,<10'
+      - run: python -m pytest -o addopts='' -q tests/test_bop_fixed_score_thinning_v1.py
+  first-archive-attempt:
+    needs: offline-tests
+    if: github.event.pull_request.head.ref == 'analysis/bop-fixed-score-thinning-v1-20261209' && github.event.action == 'opened'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - name: One checksum-pinned paired score attempt
+        run: |
+          mkdir -p artifacts
+          python -m scripts.audit_bop_fixed_score_thinning_v1 --execute-pinned-public-archive > artifacts/BOP_FIXED_SCORE_THINNING_V1_FIRST_RESULT.json
+          cat artifacts/BOP_FIXED_SCORE_THINNING_V1_FIRST_RESULT.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bop-fixed-score-thinning-v1-first-result
+          path: artifacts/BOP_FIXED_SCORE_THINNING_V1_FIRST_RESULT.json
+          if-no-files-found: warn
+          retention-days: 90
