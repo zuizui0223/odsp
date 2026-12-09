@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "receipt_id": "bop-hourly-thinning-composition-v1-first-result",
+  "evidence_role": "retrospective_original_archive_preprocessing_composition_only",
+  "design_commit": "bb1fa49487ad6c1e607bbbb46d82867e30ee2b4a",
+  "first_source_head": "76c5973eb32aa035b54b77b1deff5ae34d5b010c",
+  "workflow_run_id": 46390266904,
+  "source_job_id": 141750856200,
+  "artifact_id": 15363965112,
+  "artifact_zip_digest_reported_by_github": "sha256:fc6ca05c68e3b52493bc851536fe60eb21e5a2e38335174a1954f2cf525cad6a",
+  "artifact_zip_size": 2447,
+  "copy_provenance": "Parsed JSON from successful first-source job's unique cat stdout line; original ZIP is the preserved first-result artifact. This copy is not claimed byte-verified against the ZIP member.",
+  "independent_zip_byte_verification_performed": false,
+  "result": {
+    "actual_missing_fix_probability_estimated": false,
+    "all_admitted": {
+      "archived_admissible_counts": {
+        "by_context": {
+          "ambiguous": 1221,
+          "inside_window": 1718033,
+          "outside_window": 253057
+        },
+        "total": 1972311
+      },
+      "both_contexts_supported_individuals": 30,
+      "cap_count_denominator_all_historical_individuals": 30,
+      "cap_count_denominator_complete_individuals": 30,
+      "equal_animal_worst_context_summaries": {
+        "absent_class_mass": {
+          "maximum": 0.0016750418760469012,
+          "mean": 0.00007346559693822541,
+          "median": 0,
+          "minimum": 0
+        },
+        "deletion_mass": {
+          "maximum": 0.9825070338849763,
+          "mean": 0.871508812634229,
+          "median": 0.9263302012398921,
+          "minimum": 0.12290748898678414
+        },
+        "minimum_added_mass_R1": {
+          "maximum": 0.9127958370700364,
+          "mean": 0.47662929705234824,
+          "median": 0.4571465432720361,
+          "minimum": 0.02822822822822823
+        },
+        "minimum_added_mass_R2": {
+          "maximum": 0.8258197014618921,
+          "mean": 0.258345721518903,
+          "median": 0.29547367924112555,
+          "minimum": 0
+        },
+        "minimum_added_mass_R3": {
+          "maximum": 0.7388435658537477,
+          "mean": 0.1428535480885628,
+          "median": 0.021117533872848565,
+          "minimum": 0
+        },
+        "total_variation": {
+          "maximum": 0.3862100797463286,
+          "mean": 0.1611510711050609,
+          "median": 0.1277999263872325,
+          "minimum": 0.021434975328800975
+        }
+      },
+      "historical_admitted_individuals": 30,
+      "hourly_retained_counts": {
+        "by_context": {
+          "ambiguous": 80,
+          "inside_window": 94172,
+          "outside_window": 60403
+        },
+        "total": 154655
+      },
+      "incomplete_individuals": 0,
+      "individuals_with_worst_context_minimum_added_mass_within_caps": {
+        "1": {
+          "at_most_0p05": 1,
+          "at_most_0p10": 2
+        },
+        "2": {
+          "at_most_0p05": 10,
+          "at_most_0p10": 11
+        },
+        "3": {
+          "at_most_0p05": 16,
+          "at_most_0p10": 16
+        }
+      },
+      "unsupported_individual_context_counts": {
+        "0": 0,
+        "1": 0
+      }
+    },
+    "analysis": "retrospective_archived_hourly_thinning_class_composition",
+    "by_species": {
+      "Buteo buteo": {
+        "archived_admissible_counts": {
+          "by_context": {
+            "ambiguous": 391,
+            "inside_window": 654381,
+            "outside_window": 62870
+          },
+          "total": 717642
+        },
+        "both_contexts_supported_individuals": 5,
+        "cap_count_denominator_all_historical_individuals": 5,
+        "cap_count_denominator_complete_individuals": 5,
+        "equal_animal_worst_context_summaries": {
+          "absent_class_mass": {
+            "maximum": 0,
+            "mean": 0,
+            "median": 0,
+            "minimum": 0
+          },
+          "deletion_mass": {
+            "maximum": 0.9825070338849763,
+            "mean": 0.9559213357313313,
+            "median": 0.9651773981603153,
+            "minimum": 0.886633860072745
+          },
+          "minimum_added_mass_R1": {
+            "maximum": 0.9127958370700364,
+            "mean": 0.772665736130788,
+            "median": 0.7823587385019711,
+            "minimum": 0.6210630114734456
+          },
+          "minimum_added_mass_R2": {
+            "maximum": 0.8258197014618921,
+            "mean": 0.5694928006364032,
+            "median": 0.5650216576629191,
+            "minimum": 0.3045645668352107
+          },
+          "minimum_added_mass_R3": {
+            "maximum": 0.7388435658537477,
+            "mean": 0.3795751818719613,
+            "median": 0.36969813111403127,
+            "minimum": 0
+          },
+          "total_variation": {
+            "maximum": 0.15400788346821212,
+            "mean": 0.125336981531439,
+            "median": 0.12441995823386492,
+            "minimum": 0.10475514268382977
+          }
+        },
+        "historical_admitted_individuals": 5,
+        "hourly_retained_counts": {
+          "by_context": {
+            "ambiguous": 1,
+            "inside_window": 17766,
+            "outside_window": 11202
+          },
+          "total": 28969
+        },
+        "incomplete_individuals": 0,
+        "individuals_with_worst_context_minimum_added_mass_within_caps": {
+          "1": {
+            "at_most_0p05": 0,
+            "at_most_0p10": 0
+          },
+          "2": {
+            "at_most_0p05": 0,
+            "at_most_0p10": 0
+          },
+          "3": {
+            "at_most_0p05": 1,
+            "at_most_0p10": 1
+          }
+        },
+        "unsupported_individual_context_counts": {
+          "0": 0,
+          "1": 0
+        }
+      },
+      "Circus aeruginosus": {
+        "archived_admissible_counts": {
+          "by_context": {
+            "ambiguous": 409,
+            "inside_window": 533310,
+            "outside_window": 83690
+          },
+          "total": 617409
+        },
+        "both_contexts_supported_individuals": 8,
+        "cap_count_denominator_all_historical_individuals": 8,
+        "cap_count_denominator_complete_individuals": 8,
+        "equal_animal_worst_context_summaries": {
+          "absent_class_mass": {
+            "maximum": 0.0016750418760469012,
+            "mean": 0.00020938023450586265,
+            "median": 0,
+            "minimum": 0
+          },
+          "deletion_mass": {
+            "maximum": 0.9818166223518312,
+            "mean": 0.9188252332929576,
+            "median": 0.9482089163697519,
+            "minimum": 0.7144798136645962
+          },
+          "minimum_added_mass_R1": {
+            "maximum": 0.805377352014159,
+            "mean": 0.5053979506342373,
+            "median": 0.6328629020526585,
+            "minimum": 0.02822822822822823
+          },
+          "minimum_added_mass_R2": {
+            "maximum": 0.6204586291608832,
+            "mean": 0.2766091761406145,
+            "median": 0.3594293843296386,
+            "minimum": 0
+          },
+          "minimum_added_mass_R3": {
+            "maximum": 0.43553990630760747,
+            "mean": 0.14180534717552207,
+            "median": 0.07572291285589498,
+            "minimum": 0
+          },
+          "total_variation": {
+            "maximum": 0.3862100797463286,
+            "mean": 0.11676776647531163,
+            "median": 0.04132909408365948,
+            "minimum": 0.021434975328800975
+          }
+        },
+        "historical_admitted_individuals": 8,
+        "hourly_retained_counts": {
+          "by_context": {
+            "ambiguous": 47,
+            "inside_window": 26672,
+            "outside_window": 18722
+          },
+          "total": 45441
+        },
+        "incomplete_individuals": 0,
+        "individuals_with_worst_context_minimum_added_mass_within_caps": {
+          "1": {
+            "at_most_0p05": 1,
+            "at_most_0p10": 1
+          },
+          "2": {
+            "at_most_0p05": 3,
+            "at_most_0p10": 3
+          },
+          "3": {
+            "at_most_0p05": 4,
+            "at_most_0p10": 4
+          }
+        },
+        "unsupported_individual_context_counts": {
+          "0": 0,
+          "1": 0
+        }
+      },
+      "Circus cyaneus": {
+        "archived_admissible_counts": {
+          "by_context": {
+            "ambiguous": 113,
+            "inside_window": 82079,
+            "outside_window": 44458
+          },
+          "total": 126650
+        },
+        "both_contexts_supported_individuals": 8,
+        "cap_count_denominator_all_historical_individuals": 8,
+        "cap_count_denominator_complete_individuals": 8,
+        "equal_animal_worst_context_summaries": {
+          "absent_class_mass": {
+            "maximum": 0.0003053124363932424,
+            "mean": 0.00006611575401248267,
+            "median": 0,
+            "minimum": 0
+          },
+          "deletion_mass": {
+            "maximum": 0.8817430746800583,
+            "mean": 0.705034615676365,
+            "median": 0.7802213882645335,
+            "minimum": 0.12290748898678414
+          },
+          "minimum_added_mass_R1": {
+            "maximum": 0.4342919933224859,
+            "mean": 0.24861151239139692,
+            "median": 0.24806659771982448,
+            "minimum": 0.0585660326883145
+          },
+          "minimum_added_mass_R2": {
+            "maximum": 0.08826870929699765,
+            "mean": 0.01614786798984713,
+            "median": 0.0008182496799017788,
+            "minimum": 0
+          },
+          "minimum_added_mass_R3": {
+            "maximum": 0.0003053124363932424,
+            "mean": 0.00006611575401248267,
+            "median": 0,
+            "minimum": 0
+          },
+          "total_variation": {
+            "maximum": 0.16403920451924414,
+            "mean": 0.08645995510447112,
+            "median": 0.07419237799107528,
+            "minimum": 0.03275425536367741
+          }
+        },
+        "historical_admitted_individuals": 8,
+        "hourly_retained_counts": {
+          "by_context": {
+            "ambiguous": 14,
+            "inside_window": 18047,
+            "outside_window": 11771
+          },
+          "total": 29832
+        },
+        "incomplete_individuals": 0,
+        "individuals_with_worst_context_minimum_added_mass_within_caps": {
+          "1": {
+            "at_most_0p05": 0,
+            "at_most_0p10": 1
+          },
+          "2": {
+            "at_most_0p05": 7,
+            "at_most_0p10": 8
+          },
+          "3": {
+            "at_most_0p05": 8,
+            "at_most_0p10": 8
+          }
+        },
+        "unsupported_individual_context_counts": {
+          "0": 0,
+          "1": 0
+        }
+      },
+      "Circus pygargus": {
+        "archived_admissible_counts": {
+          "by_context": {
+            "ambiguous": 308,
+            "inside_window": 448263,
+            "outside_window": 62039
+          },
+          "total": 510610
+        },
+        "both_contexts_supported_individuals": 9,
+        "cap_count_denominator_all_historical_individuals": 9,
+        "cap_count_denominator_complete_individuals": 9,
+        "equal_animal_worst_context_summaries": {
+          "absent_class_mass": {
+            "maximum": 0,
+            "mean": 0,
+            "median": 0,
+            "minimum": 0
+          },
+          "deletion_mass": {
+            "maximum": 0.952967266511123,
+            "mean": 0.9305309898461813,
+            "median": 0.9340347078921553,
+            "minimum": 0.8938747059336063
+          },
+          "minimum_added_mass_R1": {
+            "maximum": 0.6020419832569037,
+            "mean": 0.4892749474123814,
+            "median": 0.45981912388130003,
+            "minimum": 0.3794080651496244
+          },
+          "minimum_added_mass_R2": {
+            "maximum": 0.42814960005984204,
+            "mean": 0.28453903214904236,
+            "median": 0.3068682723555317,
+            "minimum": 0.1425612062093664
+          },
+          "minimum_added_mass_R3": {
+            "maximum": 0.270041318908694,
+            "mean": 0.13919542554008904,
+            "median": 0.17109191130755783,
+            "minimum": 0
+          },
+          "total_variation": {
+            "maximum": 0.33897273763642427,
+            "mean": 0.28689171698404115,
+            "median": 0.30982655294586087,
+            "minimum": 0.1867170667224657
+          }
+        },
+        "historical_admitted_individuals": 9,
+        "hourly_retained_counts": {
+          "by_context": {
+            "ambiguous": 18,
+            "inside_window": 31687,
+            "outside_window": 18708
+          },
+          "total": 50413
+        },
+        "incomplete_individuals": 0,
+        "individuals_with_worst_context_minimum_added_mass_within_caps": {
+          "1": {
+            "at_most_0p05": 0,
+            "at_most_0p10": 0
+          },
+          "2": {
+            "at_most_0p05": 0,
+            "at_most_0p10": 0
+          },
+          "3": {
+            "at_most_0p05": 3,
+            "at_most_0p10": 3
+          }
+        },
+        "unsupported_individual_context_counts": {
+          "0": 0,
+          "1": 0
+        }
+      }
+    },
+    "context": "binary_mean_solar_clock_06_18_excluding_12_second_boundaries",
+    "external_dryad_status": "NOT_ADMITTED",
+    "historical_bop_terminal": "empirical_state_prediction_mixed",
+    "historical_data_flow_reproduced": {
+      "admissible_before_thinning": 1983483,
+      "admitted_species": [
+        "Buteo buteo",
+        "Circus aeruginosus",
+        "Circus cyaneus",
+        "Circus pygargus"
+      ],
+      "admitted_species_count": 4,
+      "all_thinned_state_counts": {
+        "high_ge500": 11818,
+        "low_lt50": 75243,
+        "lower_mid_50_200": 28420,
+        "upper_mid_200_500": 43105
+      },
+      "eligible_event_count": 154655,
+      "eligible_individual_count": 30,
+      "filter_failures": {
+        "height_out_of_range": 5005,
+        "temperature_out_of_range": 419
+      },
+      "hourly_thinned_event_count": 158586,
+      "individual_count_before_admission": 34,
+      "raw_row_count": 1988907
+    },
+    "individual_data_exported": false,
+    "new_model_or_gain_test_performed": false,
+    "ratios": [
+      1,
+      2,
+      3
+    ],
+    "schema_version": 1,
+    "true_selection_ratio_identified": false
+  }
+}
